@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b4f3c"/>
+  <path d="M256 70 L310 125 L387 125 L387 202 L442 256 L387 310 L387 387 L310 387 L256 442 L202 387 L125 387 L125 310 L70 256 L125 202 L125 125 L202 125 Z" fill="#ffffff" fill-opacity=".1" stroke="#f3d48a" stroke-width="12" stroke-linejoin="round"/>
+  <clipPath id="c"><path d="M256 70 L310 125 L387 125 L387 202 L442 256 L387 310 L387 387 L310 387 L256 442 L202 387 L125 387 L125 310 L70 256 L125 202 L125 125 L202 125 Z"/></clipPath>
+  <rect x="0" y="280" width="512" height="232" fill="#d9ad4a" clip-path="url(#c)"/>
+  <circle cx="256" cy="256" r="92" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="6"/>
+</svg>
