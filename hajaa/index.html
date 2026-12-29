@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هَجعة</title>
+<meta name="claude:search" content="لعبة رعب وبقاء عالم مفتوح ثلاثية الأبعاد بمنظور الشخص الأول باللغة العربية. اللاعب عالق في قرية جبلية ضبابية، يجمع الزيت نهارًا ويختبئ ليلًا من مخلوقات عمياء تتبع الصوت، عبر أربع حلقات ونهايتين. Open-world first-person survival horror game in Arabic, dark foggy village.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<section id="load" class="on"><h1>هَجعة</h1><p id="lt">نفتح الطريق إلى الوادي</p><div id="bar" class="bar"><i></i></div></section>
+<section id="menu">
+  <div class="title"><h1>هَجعة</h1><p>قرية لا تردّ على من يناديها بعد الغروب.</p></div>
+  <nav><button id="cont" hidden>تابع</button><button id="start">ابدأ من جديد</button><div id="mload" class="bar"><i></i></div></nav>
+  <p class="tip">السمّاعات تصنع نصف اللعبة. فيها مشاهد مفزعة وأضواء وامضة.</p>
+</section>
+<section id="intro"><p></p></section>
+<div id="hud">
+  <div id="objbox"><p id="obj"></p><small id="objh"></small></div>
+  <div id="clk"></div>
+  <div id="mark"><i></i><span id="mkd"></span></div>
+  <div id="dot"></div>
+  <div id="prompt"><kbd>E</kbd><span id="act"></span><i id="hold"></i></div>
+  <div id="foot"><div id="stam"><i id="st"></i></div><div id="noise" aria-label="مقدار صوتك"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <ul id="inv">
+    <li title="كشاف"><svg viewBox="0 0 24 24"><path d="M3 9h11l5-3v12l-5-3H3zM7 12h3"/></svg><span class="bar"><i id="charge"></i></span></li>
+    <li title="زيت"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><b id="i-oil"></b></li>
+    <li title="بطاريات"><svg viewBox="0 0 24 24"><path d="M7 6h10v15H7zM10 3h4v3h-4zM12 10v6M9 13h6"/></svg><b id="i-bat"></b></li>
+    <li title="ضمادات"><svg viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></svg><b id="i-med"></b></li>
+    <li title="حجارة"><svg viewBox="0 0 24 24"><path d="M4 16l3-8 7-3 6 6-2 7-8 2z"/></svg><b id="i-rock"></b></li>
+  </ul>
+  <button id="btnMenu" aria-label="الدفتر والخريطة"><svg viewBox="0 0 24 24"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2zM9 3v16M15 5v16"/></svg></button>
+  <div id="pad"><i id="nub"></i></div>
+  <div id="btns"><button id="btnUse">تفاعل</button><button id="btnTorch">كشّاف</button><button id="btnCrouch">انحنِ</button><button id="btnThrow">ارمِ</button><button id="btnHeal">ضمّد</button></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="sub" aria-live="polite"></div>
+<section id="chap"><p id="chn"></p><h2 id="cht"></h2></section>
+<section id="dlg"><b id="dn"></b><p id="dt"></p><small>المس أو اضغط E للمتابعة</small></section>
+<section id="note"><article><h2 id="nt"></h2><p id="nb"></p><small>المس للإغلاق</small></article></section>
+<section id="choice"></section>
+<section id="pause"><div class="book">
+  <div><h2>خريطة الوادي</h2><canvas id="map"></canvas></div>
+  <div><h2>الدفتر</h2><p id="jc"></p><div id="jl"></div></div>
+  <div><h2>الإعدادات</h2>
+    <fieldset><legend>الجودة</legend><button data-q="low">خفيفة</button><button data-q="med">متوسطة</button><button data-q="high">عالية</button></fieldset>
+    <label>حساسية النظر<input id="sens" type="range" min=".3" max="2.5" step=".1"></label>
+    <label>الصوت<input id="vol" type="range" min="0" max="1" step=".05"></label>
+    <label><input id="voice" type="checkbox"> نطق الحوار بصوت الجهاز العربي</label>
+    <label><input id="guide" type="checkbox"> إظهار اتجاه الهدف</label>
+    <h2>التحكم</h2><p class="keys">الحركة <kbd>WASD</kbd> · الركض <kbd>Shift</kbd> · الانحناء <kbd>C</kbd> · التفاعل <kbd>E</kbd> · الكشّاف <kbd>F</kbd> · رمي حجر <kbd>G</kbd> · الضماد <kbd>H</kbd> · الدفتر <kbd>M</kbd></p><p class="keys t">على الجوال: اسحب يسار الشاشة للمشي، وادفع أبعد للركض، واسحب يمينها للنظر.</p>
+    <button id="resume">عُد إلى الوادي</button><button id="quit" class="q">احفظ واخرج</button></div>
+</div></section>
+<section id="dead"><h2>سكتَّ</h2><p></p><button id="again">من آخر نقطة</button></section>
+<section id="ending"><h2 id="et"></h2><div id="el"></div><button id="ec">العودة إلى البداية</button></section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

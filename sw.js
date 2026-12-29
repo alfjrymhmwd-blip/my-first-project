@@ -19,6 +19,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.pathname.includes("/hajaa/")) return; // the game is a separate app: never answer it with this app's pages
 
   // Hadith texts never change: cache first, kept in their own cache.
   if (url.origin === self.location.origin && /\/sahih\/data\/(b|m|s-)[\w-]*\.json$/.test(url.pathname)) {
